@@ -1,5 +1,3 @@
-# Extending JOVIAL
-
 JOVAIL can be extended by two means:
 
 1. Adding RegExp patterns to extend the `Validator.type` property using keys by the same name at the type you wish to add. If there are sub-types, you can use dot notation and sub-keys in the extension. If you do this, be sure to provide a default. The current type validations are created this way:
