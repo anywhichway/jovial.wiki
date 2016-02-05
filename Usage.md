@@ -1,5 +1,3 @@
-# Usage
-
 The core of JOVIAL is the Validator class. The constructor for Validator takes a configuration object consisting of properties with the same names as those to be validated on a target object. These properties contain configuration data restricting types, lengths, etc. or provide for value transformation prior to validation and final setting on a property.
 
 The below will constrain 'name' to be a string and 'age' to be a number with a minimum value of 0 once the validator is bound to something:
@@ -220,9 +218,3 @@ Person = validator.bind(Person);
 var instance = new Person();
 instance.age = 120; // throws {object:...,errors:{age:{value:120,between:{constraint:[0,110],error:[RangeError]}}}}
 ```
-
-# Implementation
-
-JOVIAL is implemented using a Proxy. As attempts are made to modify the properties of target objects at runtime, the validation routines are called with the constraint established by the Validator and the new values being set by the application code. The validators are selected based on the names of constraint attributes. 
-
-For versions of Chrome not supporting a Proxy the browser code includes the shim https://github.com/anywhichway/chrome-proxy while the server code has a dependency and does a conditional require.
