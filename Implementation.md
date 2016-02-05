@@ -1,0 +1,3 @@
+JOVIAL is implemented using a Proxy. As attempts are made to modify the properties of target objects at runtime, the validation routines are called with the constraint established by the Validator and the new values being set by the application code. The validators are selected based on the names of constraint attributes. 
+
+For versions of Chrome not supporting a Proxy the browser code includes the shim https://github.com/anywhichway/chrome-proxy while the server code has a dependency and does a conditional require.
